@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jan Suraksha Karnataka — Digital Insurance & Pension Tool</title>
+  <style>
+    :root {
+      --bg: #f6f3fc;
+      --surface: #ffffff;
+      --primary: #6d28d9;
+      --primary-dark: #5b21b6;
+      --primary-soft: #ede9fe;
+      --primary-line: #ddd6fe;
+      --text: #1b1630;
+      --muted: #5c5574;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --no: #b91c1c;
+      --no-bg: #fee2e2;
+      --ka: #9a3412;
+      --ka-bg: #ffedd5;
+      --in: #1d4ed8;
+      --in-bg: #dbeafe;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --shadow: 0 10px 30px rgba(109, 40, 217, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Kannada", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top right, #e9d5ff 0%, transparent 38%),
+        radial-gradient(circle at bottom left, #ede9fe 0%, transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%);
+      color: #fff;
+      padding: 24px;
+      border-radius: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 14px 32px rgba(91, 33, 182, 0.25);
+    }
+
+    .brand h1 { margin: 0; font-size: 1.5rem; }
+    .brand p { margin: 6px 0 0; font-size: 0.92rem; opacity: 0.92; max-width: 620px; }
+
+    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    .lang-btn, .quick-match-btn {
+      border: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-btn { background: #fff; color: var(--primary-dark); }
+    .quick-match-btn { background: #f5d0fe; color: #4a044e; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 18px 0 14px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--primary-line);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--primary-line);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; }
+
+    input[type="number"], input[type="text"], select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--primary-line);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    .checks { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #faf8ff;
+      border: 1px solid var(--primary-line);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover { background: var(--primary-dark); }
+    .btn-sm { padding: 8px 12px; font-size: 0.84rem; }
+
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .filter-btn {
+      background: #faf8ff;
+      color: var(--muted);
+      border: 1px solid var(--primary-line);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--primary-dark); color: #fff; border-color: var(--primary-dark); }
+
+    .scheme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .scheme {
+      border: 1px solid var(--primary-line);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); }
+    .badge.no { background: var(--no-bg); color: var(--no); }
+    .badge.ka { background: var(--ka-bg); color: var(--ka); }
+    .badge.in { background: var(--in-bg); color: var(--in); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); }
+
+    .scheme h3 { margin: 0; font-size: 1rem; color: var(--primary-dark); }
+    .meta { margin: 6px 0; font-size: 0.88rem; color: var(--muted); }
+    .meta strong { color: var(--text); }
+    .docs { margin: 6px 0 0; padding-left: 18px; font-size: 0.84rem; }
+
+    .portal-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    .match-row {
+      border: 1px solid var(--primary-line);
+      border-left: 5px solid var(--ok);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      background: #fcfaff;
+    }
+
+    .match-row.fail { border-left-color: #d1d5db; opacity: 0.85; }
+
+    .hidden { display: none !important; }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(27, 22, 48, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--primary-line);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--primary-line);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .close-btn {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1 id="t-title">Digital Insurance & Pension Scheme Finder</h1>
+        <p id="t-sub">Central & Karnataka State schemes • Zero-cost bilingual awareness tool</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="quick-match-btn" onclick="openQuickMatcherSection()" id="btn-top-match">Age & Salary Matcher</button>
+        <button type="button" class="lang-btn" onclick="toggleLang()" id="langBtn">ಕನ್ನಡ</button>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="all-schemes" onclick="switchTab('all-schemes', this)" id="tab-all">All Schemes</button>
+      <button type="button" class="tab-btn" data-tab="age-salary" onclick="switchTab('age-salary', this)" id="tab-agesalary">Age & Salary Finder</button>
+    </div>
+
+    <!-- TAB 1: ALL SCHEMES AT START + FORM AT BOTTOM -->
+    <section id="tab-all-schemes">
+      <div class="card">
+        <div class="filter-bar">
+          <button type="button" class="filter-btn active" onclick="setFilter('all', this)" id="f-all">All</button>
+          <button type="button" class="filter-btn" onclick="setFilter('central', this)" id="f-central">Central Govt</button>
+          <button type="button" class="filter-btn" onclick="setFilter('karnataka', this)" id="f-ka">Karnataka State</button>
+        </div>
+        <div class="scheme-grid" id="scheme-list"></div>
+      </div>
+
+      <div class="card">
+        <form onsubmit="openOverallPopup(event)">
+          <div class="grid">
+            <div>
+              <label for="age" id="l-age">Age (years)</label>
+              <input type="number" id="age" min="1" max="100" value="28" required />
+            </div>
+            <div>
+              <label for="salary" id="l-salary">Monthly Salary / Income (₹)</label>
+              <input type="number" id="salary" min="0" value="12000" required />
+            </div>
+            <div>
+              <label for="worker" id="l-worker">Work Type</label>
+              <select id="worker">
+                <option value="unorganized">Unorganized Worker</option>
+                <option value="organized">Organized / Salaried</option>
+              </select>
+            </div>
+          </div>
+          <div class="checks">
+            <label class="check-item"><input type="checkbox" id="bank" checked /> Bank / Post Office Account</label>
+            <label class="check-item"><input type="checkbox" id="taxpayer" /> Income Tax Payer</label>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn">Check All Eligible Schemes</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 2: DEDICATED AGE & SALARY SECTION WITH PORTAL LINKS & DOCUMENTS -->
+    <section id="tab-age-salary" class="card hidden">
+      <h2 style="margin-top:0;">Age & Salary Eligibility + Official Scheme Links</h2>
+      <p class="meta">Enter age and monthly salary to see eligible schemes, required documents, deadlines, and direct portal redirects.</p>
+      <form onsubmit="runAgeSalaryMatch(event)" style="margin-top:12px;">
+        <div class="grid">
+          <div>
+            <label for="as-age">Age (years)</label>
+            <input type="number" id="as-age" min="1" max="100" value="30" required />
+          </div>
+          <div>
+            <label for="as-salary">Monthly Salary (₹)</label>
+            <input type="number" id="as-salary" min="0" value="14000" required />
+          </div>
+          <div>
+            <label for="as-worker">Work Category</label>
+            <select id="as-worker">
+              <option value="unorganized">Unorganized Worker</option>
+              <option value="organized">Organized / Salaried</option>
+            </select>
+          </div>
+        </div>
+        <div class="checks">
+          <label class="check-item"><input type="checkbox" id="as-bank" checked /> Bank / Post Office Account</label>
+          <label class="check-item"><input type="checkbox" id="as-tax" /> Income Tax Payer</label>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn">Match Schemes & Show Links</button>
+        </div>
+      </form>
+      <div id="as-results"></div>
+    </section>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modal-title" style="margin:0; color:var(--primary-dark);">Eligibility Result</h3>
+        <button type="button" class="close-btn" onclick="closeModal()">Close</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    let lang = 'en';
+    let currentFilter = 'all';
+
+    // Set lastDate: 'YYYY-MM-DD' for any scheme that has a fixed closing date.
+    // The site automatically hides any scheme 1 month AFTER its lastDate.
+    // Set lastDate: null for ongoing / year-round enrollment schemes.
+    const schemes = [
+      {
+        id: 'pmjjby',
+        level: 'central',
+        name: { en: 'PMJJBY — Jeevan Jyoti Bima Yojana', kn: 'PMJJBY — ಜೀವನ್ ಜ್ಯೋತಿ ಬಿಮಾ ಯೋಜನೆ' },
+        ruleText: { en: 'Age 18–50, Savings Bank/Post Office account', kn: 'ವಯಸ್ಸು 18–50, ಬ್ಯಾಂಕ್/ಅಂಚೆ ಕಚೇರಿ ಖಾತೆ' },
+        lastDate: null,
+        deadlineNote: {
+          en: 'Open year-round (annual renewal due around 31 May)',
+          kn: 'ವರ್ಷವಿಡೀ ತೆರೆದಿದೆ (ವಾರ್ಷಿಕ ನವೀಕರಣ ಮೇ 31ರ ಸುಮಾರಿಗೆ)'
+        },
+        portalLabel: 'JanSuraksha / DFS PMJJBY',
+        portalUrl: 'https://financialservices.gov.in/pmjjby',
+        docs: { en: ['Aadhaar Card', 'Bank/Post Office Passbook', 'Nominee details'], kn: ['ಆಧಾರ್ ಕಾರ್ಡ್', 'ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್', 'ನಾಮಿನಿ ವಿವರ'] },
+        check: d => d.age >= 18 && d.age <= 50 && d.bank
+      },
+      {
+        id: 'pmsby',
+        level: 'central',
+        name: { en: 'PMSBY — Suraksha Bima Yojana', kn: 'PMSBY — ಸುರಕ್ಷಾ ಬಿಮಾ ಯೋಜನೆ' },
+        ruleText: { en: 'Age 18–70, Savings Bank/Post Office account', kn: 'ವಯಸ್ಸು 18–70, ಬ್ಯಾಂಕ್/ಅಂಚೆ ಕಚೇರಿ ಖಾತೆ' },
+        lastDate: null,
+        deadlineNote: {
+          en: 'Open year-round (annual renewal due around 31 May)',
+          kn: 'ವರ್ಷವಿಡೀ ತೆರೆದಿದೆ (ವಾರ್ಷಿಕ ನವೀಕರಣ ಮೇ 31ರ ಸುಮಾರಿಗೆ)'
+        },
+        portalLabel: 'JanSuraksha National Portal',
+        portalUrl: 'https://www.jansuraksha.in/home',
+        docs: { en: ['Aadhaar Card', 'Bank/Post Office Passbook', 'Nominee details'], kn: ['ಆಧಾರ್ ಕಾರ್ಡ್', 'ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್', 'ನಾಮಿನಿ ವಿವರ'] },
+        check: d => d.age >= 18 && d.age <= 70 && d.bank
+      },
+      {
+        id: 'apy',
+        level: 'central',
+        name: { en: 'APY — Atal Pension Yojana', kn: 'APY — ಅಟಲ್ ಪಿಂಚಣಿ ಯೋಜನೆ' },
+        ruleText: { en: 'Age 18–40, Bank account, non-income tax payer', kn: 'ವಯಸ್ಸು 18–40, ಬ್ಯಾಂಕ್ ಖಾತೆ, ತೆರಿಗೆ ಪಾವತಿದಾರರಲ್ಲ' },
+        lastDate: null,
+        deadlineNote: {
+          en: 'Open year-round (no fixed last date)',
+          kn: 'ವರ್ಷವಿಡೀ ತೆರೆದಿದೆ (ನಿಗದಿತ ಕೊನೆಯ ದಿನಾಂಕವಿಲ್ಲ)'
+        },
+        portalLabel: 'JanSuraksha Portal',
+        portalUrl: 'https://www.jansuraksha.in/home',
+        docs: { en: ['Aadhaar Card', 'Bank Account', 'Mobile Number'], kn: ['ಆಧಾರ್ ಕಾರ್ಡ್', 'ಬ್ಯಾಂಕ್ ಖಾತೆ', 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ'] },
+        check: d => d.age >= 18 && d.age <= 40 && d.bank && !d.taxpayer
+      },
+      {
+        id: 'pmsym',
+        level: 'central',
+        name: { en: 'PM-SYM / e-Shram Unorganized Support', kn: 'PM-SYM / ಇ-ಶ್ರಮ್ ಸಹಾಯ' },
+        ruleText: { en: 'Age 18–40, Salary ≤ ₹15,000, Unorganized, non-taxpayer', kn: 'ವಯಸ್ಸು 18–40, ಆದಾಯ ≤ ₹15,000, ಅಸಂಘಟಿತ ಕಾರ್ಮಿಕ' },
+        lastDate: null,
+        deadlineNote: {
+          en: 'Open year-round (no fixed last date)',
+          kn: 'ವರ್ಷವಿಡೀ ತೆರೆದಿದೆ (ನಿಗದಿತ ಕೊನೆಯ ದಿನಾಂಕವಿಲ್ಲ)'
+        },
+        portalLabel: 'e-Shram Grievance / Info Portal',
+        portalUrl: 'https://gms.eshram.gov.in/',
+        docs: { en: ['Aadhaar Card', 'Bank/Jan-Dhan Passbook', 'Mobile Number', 'Self-Declaration'], kn: ['ಆಧಾರ್ ಕಾರ್ಡ್', 'ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್', 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ', 'ಸ್ವಯಂ ಘೋಷಣೆ'] },
+        check: d => d.age >= 18 && d.age <= 40 && d.salary <= 15000 && d.worker === 'unorganized' && d.bank && !d.taxpayer
+      },
+      {
+        id: 'kuwssb',
+        level: 'karnataka',
+        name: { en: 'Karnataka Unorganised Workers Social Security Scheme', kn: 'ಕರ್ನಾಟಕ ಅಸಂಘಟಿತ ಕಾರ್ಮಿಕರ ಸಾಮಾಜಿಕ ಭದ್ರತಾ ಯೋಜನೆ' },
+        ruleText: { en: 'Age 18–60, Salary < ₹15,000, Unorganized worker', kn: 'ವಯಸ್ಸು 18–60, ಆದಾಯ < ₹15,000, ಅಸಂಘಟಿತ ಕಾರ್ಮಿಕ' },
+        lastDate: null,
+        deadlineNote: {
+          en: 'Open year-round (no fixed last date)',
+          kn: 'ವರ್ಷವಿಡೀ ತೆರೆದಿದೆ (ನಿಗದಿತ ಕೊನೆಯ ದಿನಾಂಕವಿಲ್ಲ)'
+        },
+        portalLabel: 'Karnataka Labour Department',
+        portalUrl: 'https://labour.karnataka.gov.in',
+        docs: { en: ['Aadhaar Card', 'Ration/Address Proof', 'Income Affidavit (< ₹15,000)', 'Bank Passbook'], kn: ['ಆಧಾರ್ ಕಾರ್ಡ್', 'ರೇಷನ್ ಕಾರ್ಡ್', 'ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ', 'ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್'] },
+        check: d => d.age >= 18 && d.age <= 60 && d.salary < 15000 && d.worker === 'unorganized' && d.bank
+      },
+      {
+        id: 'sandhya',
+        level: 'karnataka',
+        name: { en: 'Sandhya Suraksha Yojana (Senior Pension)', kn: 'ಸಂಧ್ಯಾ ಸುರಕ್ಷಾ ಯೋಜನೆ (ಹಿರಿಯ ಪಿಂಚಣಿ)' },
+        ruleText: { en: 'Age 65+, annual family income ≤ ₹1,20,000, no other pension', kn: 'ವಯಸ್ಸು 65+, ವಾರ್ಷಿಕ ಆದಾಯ ≤ ₹1,20,000, ಇತರ ಪಿಂಚಣಿ ಇಲ್ಲ' },
+        lastDate: null,
+        deadlineNote: {
+          en: 'Open year-round (no fixed last date)',
+          kn: 'ವರ್ಷವಿಡೀ ತೆರೆದಿದೆ (ನಿಗದಿತ ಕೊನೆಯ ದಿನಾಂಕವಿಲ್ಲ)'
+        },
+        portalLabel: 'Karnataka Labour / Welfare Reference',
+        portalUrl: 'https://labour.karnataka.gov.in/english',
+        docs: { en: ['Aadhaar Card', 'Age Proof (65+)', 'BPL Ration / Income Proof', 'Bank Passbook'], kn: ['ಆಧಾರ್ ಕಾರ್ಡ್', 'ವಯಸ್ಸಿನ ಪುರಾವೆ', 'BPL ರೇಷನ್ ಕಾರ್ಡ್', 'ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್'] },
+        check: d => d.age >= 65 && d.bank && !d.taxpayer
+      },
+      {
+        id: 'arogya',
+        level: 'karnataka',
+        name: { en: 'Arogya Karnataka (AB-PMJAY Health Cover)', kn: 'ಆರೋಗ್ಯ ಕರ್ನಾಟಕ (AB-PMJAY)' },
+        ruleText: { en: 'All residents (BPL free / APL co-pay)', kn: 'ಎಲ್ಲಾ ನಿವಾಸಿಗಳು (BPL ಉಚಿತ)' },
+        lastDate: null,
+        deadlineNote: {
+          en: 'Open year-round (no fixed last date)',
+          kn: 'ವರ್ಷವಿಡೀ ತೆರೆದಿದೆ (ನಿಗದಿತ ಕೊನೆಯ ದಿನಾಂಕವಿಲ್ಲ)'
+        },
+        portalLabel: 'PMJAY Beneficiary Portal',
+        portalUrl: 'http://beneficiary.nha.gov.in/',
+        docs: { en: ['Aadhaar Card', 'Ration Card (BPL/APL)'], kn: ['ಆಧಾರ್ ಕಾರ್ಡ್', 'ರೇಷನ್ ಕಾರ್ಡ್'] },
+        check: d => d.age >= 1
+      }
+    ];
+
+    function getActiveSchemes() {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      return schemes.filter(s => {
+        if (!s.lastDate) return true;
+        const removeAfter = new Date(s.lastDate + 'T00:00:00');
+        removeAfter.setMonth(removeAfter.getMonth() + 1);
+        return today <= removeAfter;
+      });
+    }
+
+    function getDeadlineText(s) {
+      if (s.lastDate) {
+        const d = new Date(s.lastDate + 'T00:00:00');
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const formatted = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        return today > d
+          ? (lang === 'en' ? `Closed on ${formatted} (auto-removes 1 month after)` : `${formatted} ರಂದು ಮುಕ್ತಾಯವಾಗಿದೆ`)
+          : (lang === 'en' ? `Last date: ${formatted}` : `ಕೊನೆಯ ದಿನಾಂಕ: ${formatted}`);
+      }
+      return s.deadlineNote[lang];
+    }
+
+    function updateFilterCounts() {
+      const active = getActiveSchemes();
+      const central = active.filter(s => s.level === 'central').length;
+      const ka = active.filter(s => s.level === 'karnataka').length;
+      document.getElementById('f-all').textContent = `All (${active.length})`;
+      document.getElementById('f-central').textContent = `Central Govt (${central})`;
+      document.getElementById('f-ka').textContent = `Karnataka State (${ka})`;
+    }
+
+    function switchTab(id, btn) {
+      ['all-schemes', 'age-salary'].forEach(t => {
+        const sec = document.getElementById('tab-' + t);
+        if (sec) sec.classList.toggle('hidden', t !== id);
+      });
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === id || b === btn);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openQuickMatcherSection() {
+      switchTab('age-salary', document.getElementById('tab-agesalary'));
+      runAgeSalaryMatch();
+    }
+
+    function setFilter(level, btn) {
+      currentFilter = level;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderSchemes();
+    }
+
+    function toggleLang() {
+      lang = lang === 'en' ? 'kn' : 'en';
+      document.getElementById('langBtn').textContent = lang === 'en' ? 'ಕನ್ನಡ' : 'English';
+      document.getElementById('t-title').textContent = lang === 'en'
+        ? 'Digital Insurance & Pension Scheme Finder'
+        : 'ಡಿಜಿಟಲ್ ವಿಮೆ ಮತ್ತು ಪಿಂಚಣಿ ಯೋಜನೆಗಳ ಮಾರ್ಗದರ್ಶಿ';
+      renderSchemes();
+      runAgeSalaryMatch();
+    }
+
+    function getMainData() {
+      return {
+        age: Number(document.getElementById('age').value),
+        salary: Number(document.getElementById('salary').value),
+        worker: document.getElementById('worker').value,
+        bank: document.getElementById('bank').checked,
+        taxpayer: document.getElementById('taxpayer').checked
+      };
+    }
+
+    function renderSchemes() {
+      updateFilterCounts();
+      const list = document.getElementById('scheme-list');
+      const active = getActiveSchemes();
+      const filtered = active.filter(s => currentFilter === 'all' || s.level === currentFilter);
+      list.innerHTML = filtered.map(s => `
+        <div class="scheme">
+          <div>
+            <div class="badges">
+              <span class="badge ${s.level === 'karnataka' ? 'ka' : 'in'}">${s.level === 'karnataka' ? 'Karnataka' : 'Central'}</span>
+              ${s.lastDate ? `<span class="badge warn">${getDeadlineText(s)}</span>` : ''}
+            </div>
+            <h3>${s.name[lang]}</h3>
+            <p class="meta"><strong>Rule:</strong> ${s.ruleText[lang]}</p>
+            <p class="meta"><strong>Last Date:</strong> ${getDeadlineText(s)}</p>
+            <p class="meta"><strong>Documents:</strong></p>
+            <ul class="docs">${s.docs[lang].map(d => `<li>${d}</li>`).join('')}</ul>
+            <a class="portal-link" href="${s.portalUrl}" target="_blank" rel="noopener">${s.portalLabel} ↗</a>
+          </div>
+          <div>
+            <button type="button" class="btn btn-sm" onclick="openSingleSchemePopup('${s.id}')">Check Eligibility</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openSingleSchemePopup(id) {
+      const s = getActiveSchemes().find(x => x.id === id);
+      if (!s) return;
+      const data = getMainData();
+      const ok = s.check(data);
+      document.getElementById('modal-title').textContent = s.name[lang];
+      document.getElementById('modal-body').innerHTML = `
+        <p><span class="badge ${ok ? 'ok' : 'no'}">${ok ? 'ELIGIBLE' : 'NOT ELIGIBLE'}</span></p>
+        <p class="meta"><strong>Checked with:</strong> Age ${data.age}, Salary ₹${data.salary}/mo</p>
+        <p class="meta"><strong>Rule:</strong> ${s.ruleText[lang]}</p>
+        <p class="meta"><strong>Last Date:</strong> ${getDeadlineText(s)}</p>
+        <p class="meta"><strong>Required Documents:</strong></p>
+        <ul class="docs">${s.docs[lang].map(d => `<li>${d}</li>`).join('')}</ul>
+        <div class="actions">
+          <a class="btn" href="${s.portalUrl}" target="_blank" rel="noopener">Open ${s.portalLabel} ↗</a>
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.add('open');
+    }
+
+    function openOverallPopup(e) {
+      e.preventDefault();
+      const data = getMainData();
+      const active = getActiveSchemes();
+      const eligible = active.filter(s => s.check(data));
+      document.getElementById('modal-title').textContent = `Eligible Schemes (${eligible.length} / ${active.length})`;
+      document.getElementById('modal-body').innerHTML = eligible.length
+        ? eligible.map(s => `
+            <div class="match-row">
+              <strong>${s.name[lang]}</strong>
+              <p class="meta"><strong>Last Date:</strong> ${getDeadlineText(s)}</p>
+              <ul class="docs">${s.docs[lang].map(d => `<li>${d}</li>`).join('')}</ul>
+              <a class="portal-link" href="${s.portalUrl}" target="_blank" rel="noopener">Go to ${s.portalLabel} ↗</a>
+            </div>
+          `).join('')
+        : '<p class="meta">No schemes matched the entered values.</p>';
+      document.getElementById('modal-backdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+    }
+
+    function runAgeSalaryMatch(e) {
+      if (e) e.preventDefault();
+      const data = {
+        age: Number(document.getElementById('as-age').value),
+        salary: Number(document.getElementById('as-salary').value),
+        worker: document.getElementById('as-worker').value,
+        bank: document.getElementById('as-bank').checked,
+        taxpayer: document.getElementById('as-tax').checked
+      };
+      const out = document.getElementById('as-results');
+      out.innerHTML = getActiveSchemes().map(s => {
+        const ok = s.check(data);
+        return `
+          <div class="match-row ${ok ? '' : 'fail'}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong>${s.name[lang]}</strong>
+              <span class="badge ${ok ? 'ok' : 'no'}">${ok ? 'Eligible' : 'Not Eligible'}</span>
+            </div>
+            <p class="meta"><strong>Last Date:</strong> ${getDeadlineText(s)}</p>
+            <p class="meta"><strong>Documents:</strong> ${s.docs[lang].join(', ')}</p>
+            <a class="portal-link" href="${s.portalUrl}" target="_blank" rel="noopener">Redirect: ${s.portalLabel} ↗</a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    renderSchemes();
+    runAgeSalaryMatch();
+  </script>
+</body>
+</html>
